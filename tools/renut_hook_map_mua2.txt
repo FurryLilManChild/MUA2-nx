@@ -1,0 +1,359 @@
+# mua2-nx (2026-12-07): Renut hooks (base: Katamari addresses) at Marvel: Ultimate Alliance 2's functions,
+# written by tools/mua2_hook_map.py, then edited by hand where marked "hand:". One line per hook: the base
+# function, this game's address (or - to leave it unhooked), the evidence.
+sub_824E0590  829C3D40  D3DDevice_InsertCallback: TFU 822D9EE8 aligned 0.86; best shape 829C3D40 0.86 (next 0.55)
+sub_824D01C8  -         D3DDevice_AddRef: hand: not found: TFU's sits in a cluster of four (822D8338-822D83A8) before CBlocker_Check that MUA2 lacks there
+sub_824D0430  829BBB18  D3DDevice_AcquireThreadOwnership: TFU 822D85A8 best shape 0.94 (next 0.75); aligned 829C2440 0.61
+sub_824D0470  829BBB58  D3DDevice_ReleaseThreadOwnership: TFU 822D85E8 best shape 1.00 (next 0.50); aligned none
+sub_824E6410  829BEA48  D3DDevice_GetDeviceCaps: hand: 0x18 long, one call (829CF0B8), as TFU's 822DDBE8 (0x18, one call: memcpy); best shape 0.67
+sub_82641498  -         D3DDevice_GetDisplayMode: TFU leaves it unhooked or has no such line
+sub_8225D1D0  -         D3DDevice_BlockOnFence: TFU leaves it unhooked or has no such line
+sub_824E89E8  829C6668  D3D_SynchronizeToPresentationInterval: hand: calls SetPredication 829C9610 and KickOff 829C3A20 (TFU 822E8E98 calls the same two); called by both Swap helpers 829C6830 / 829C68B0 and the stub 829C6A90 (li r4,0; b)
+sub_8263D4B8  -         D3DResource_GetDevice: TFU leaves it unhooked or has no such line
+sub_82BC8078  -         D3D_IsFusion: TFU leaves it unhooked or has no such line
+sub_824DE218  829BE978  D3DDevice_SetGammaRamp: hand: InitializePresentationParameters 829CE038 calls 829BE978 and 829BEA60 (both 0xD0), as TFU's InitPP calls 822D75B0 and 822D7690 (both 0xC8); argument form checked with the arguments census
+sub_824DE2F8  829BEA60  D3DDevice_SetPWLGamma: hand: as above
+sub_824D0598  829BBFB8  Direct3D_CreateDevice: TFU 822D8710 best shape 0.93 (next 0.42); aligned none
+sub_824D0368  829BBA40  D3DDevice_Release: TFU 822D84D0 best shape 0.95 (next 0.74); aligned none
+sub_824ED278  829D6BE0  D3D_XenonGpu_Initialize: hand: called by the device init 829CE540 and by 829CE758 (TFU 822EDAB8: by the device init 822E1950 and by 822E1B58, 0x50 as 829CE758)
+sub_824E11A0  829CDDD0  D3D_InitializeApiState: TFU 822E1218 aligned 0.94; best shape 829CDDD0 0.94 (next 0.37)
+sub_824E1408  829CE038  D3D_InitializePresentationParameters: TFU 822E1480 aligned 0.78; best shape 829CE038 0.78 (next 0.23)
+sub_824E1B50  -         D3D_CDevice_Uninitialize: no TFU line
+sub_824E0298  829C3A20  D3D_CDevice_KickOff: TFU 822D9BE8 aligned 0.94; best shape 829C3A20 0.94 (next 0.41)
+sub_824E0110  829C3898  D3D_CDevice_KickOffSegment: TFU 822D9A60 aligned 0.72; best shape 829C3898 0.72 (next 0.27)
+sub_824E04B0  829C3C50  D3D_CDevice_BeginRingBig: TFU 822D9E08 aligned 0.71; best shape 829C3C50 0.71 (next 0.44)
+sub_8255A200  -         D3D_CDevice_BeginRingManual: no TFU line
+sub_824DF3F0  829C2928  D3D_RingBufferDeviceAllocate: TFU 822D8D30 aligned 0.71; best shape 829C2928 0.71 (next 0.18)
+sub_821FC318  -         D3D_CDevice_AllocateInlineData: TFU leaves it unhooked or has no such line
+sub_824E05E8  829C3D98  D3DDevice_SetRingBufferParameters: TFU 822D9F40 best shape 0.51 (next 0.14, clear margin or aligned); aligned none
+sub_824E8E90  829C6A98  D3DDevice_Swap: TFU 822E9340 best shape 0.64 (next 0.18, clear margin or aligned); aligned none
+sub_82640818  -         D3DDevice_BeginCommandBuffer: TFU leaves it unhooked or has no such line
+sub_82640DE8  -         D3DDevice_EndCommandBuffer: TFU leaves it unhooked or has no such line
+sub_821F1A78  -         D3DDevice_RunCommandBuffer: TFU leaves it unhooked or has no such line
+sub_824DFC48  829C2C40  D3D_CDevice_BlockOnFence: TFU 822D9588 best shape 0.63 (next 0.39, clear margin or aligned); aligned 829C2C40 0.63
+sub_824D0290  829BB918  D3D_CBlocker_Check: TFU 822D83F8 best shape 0.81 (next 0.28, clear margin or aligned); aligned none
+sub_824E03D0  829C3B58  D3DDevice_IsFencePending: TFU 822D9D20 aligned 0.76; best shape 829C3B58 0.76 (next 0.56)
+sub_824D9D08  829CCC88  D3DDevice_DrawVertices: hand: 0x3F0 long (TFU's 0x3E8), before DrawIndexedVertices; both called by the game's draw 8226E9D8
+sub_824DA0F0  829CD078  D3DDevice_DrawIndexedVertices: hand: 0x450 long (TFU's 0x458)
+sub_824DA9C0  -         D3DDevice_DrawIndexedTessellatedVertices: hand: not linked: after DrawIndexedVertices comes a 0x10 stub with no callers
+sub_824D9758  -         D3DDevice_DrawVerticesUP: no TFU line
+sub_8263F2B8  -         D3DDevice_DrawIndexedVerticesUP: TFU leaves it unhooked or has no such line
+sub_824D92B8  -         D3DDevice_BeginVertices: no TFU line
+sub_824F3248  829CB200  D3DDevice_ClearF: TFU 822F67F0 best shape 0.82 (next 0.40, clear margin or aligned); aligned none
+sub_824F3370  829CB328  D3DDevice_Clear: TFU 822F6918 best shape 0.75 (next 0.34, clear margin or aligned); aligned none
+sub_824F12B8  829CBBB8  D3DDevice_Resolve: TFU 822F47A8 best shape 0.58 (next 0.31, clear margin or aligned); aligned none
+sub_82246798  -         D3DDevice_BeginTiling: N&B's update form, see below: TFU leaves it unhooked or has no such line
+sub_821E17C0  -         D3DDevice_EndTiling: N&B's update form, see below: TFU leaves it unhooked or has no such line
+sub_82237FE8  -         D3DDevice_BeginExport: TFU leaves it unhooked or has no such line
+sub_82237D80  -         D3DDevice_EndExport: TFU leaves it unhooked or has no such line
+sub_824E9428  -         D3DDevice_Present: hand: not a function here (as in mua-nx's MUA1): the game's present 8226E328 calls Resolve 829CBBB8 and Swap 829C6A98 itself
+sub_824D4930  829C1BE8  D3DDevice_SetVertexShader: hand: as above
+sub_824D4630  829C1A28  D3DDevice_SetPixelShader: hand: link order: TFU SetPixelShader 822E3B80 (0x1C0) before SetVertexShader 822E3E80 (0x1D0); MUA2 829C1A28 (0x1C0), 829C1BE8 (0x1D0); shapes agree
+sub_824D23F8  829C5EF0  D3DDevice_CreateSurface: TFU 822DC130 aligned 0.92; best shape 829C5EF0 0.92 (next 0.40)
+sub_824DB028  829C07D0  D3DResource_Destroy: TFU 822DC958 best shape 0.53 (next 0.19, clear margin or aligned); aligned none
+sub_824DB448  829BFC88  D3D_UnlockResource: hand: called by VertexBuffer_Unlock 829BFF68, ConstantBuffer_Unlock 829BFF78 and UnlockRect 829C4308
+sub_824DB7B0  829BFF68  D3DVertexBuffer_Unlock: TFU 822DD0E8 best shape 1.00 (next 0.50); aligned none
+sub_824D0700  829C4308  D3DSurface_UnlockRect: TFU 822DA438 best shape 0.83 (next 0.40, clear margin or aligned); aligned none
+sub_824DB210  829C09F0  D3D_LockResource: hand: called by VertexBuffer_Lock 829C0DB8, IndexBuffer_Lock 829C0E08 and LockSurface 829C5550
+sub_824DB760  829C0DB8  D3DVertexBuffer_Lock: hand: 0x50 as TFU's; calls LockResource; called by game code that then calls VertexBuffer_Unlock
+sub_824DB870  829C0E08  D3DIndexBuffer_Lock: hand: 0x48 as TFU's; calls LockResource; its game caller 8226ECA0 calls ConstantBuffer_Unlock-shaped 829BFF78 after it
+sub_824D1918  829C5550  D3D_LockSurface: hand: calls D3D_LockResource 829C09F0; before Lock2DSurface 829C5628 as in TFU
+sub_824D19E0  829C5628  D3D_Lock2DSurface: TFU 822DB718 best shape 0.58 (next 0.33, clear margin or aligned); aligned none
+sub_824D1A70  -         D3D_Lock3DSurface: hand: not linked: after Lock2DSurface 829C5628 (0x90) comes SetTextureHeader 829C56B8 (0x2F8; TFU's 0x310)
+sub_8263E958  -         D3DArrayTexture_LockRect: TFU leaves it unhooked or has no such line
+sub_824D2148  829C5CE8  D3DLineTexture_LockRect: hand: link order: after GetSurfaceLevel 829C5C30, before GetCubeMapSurface 829C5D08 (TFU 822DBE88 between the same two)
+sub_824D25B8  -         D3DSurface_LockRect: hand: not linked: SurfaceGetDesc 829C6028 is followed by VolumeGetDesc 829C60C0 (TFU has LockRect 822DC2F0 between)
+sub_824D2620  -         D3DVolume_LockBox: hand: not linked: VolumeGetDesc 829C60C0 is followed by SetTexture 829C6108 (TFU has LockBox 822DC358 between)
+sub_8263EA48  -         D3D_Lock3DSurface_Thunk: TFU leaves it unhooked or has no such line
+sub_824DB550  829BFEF0  D3DResource_AddRef: TFU 822DCE88 best shape 0.97 (next 0.81); aligned none
+sub_824DB5C8  829C0D38  D3DResource_Release: TFU 822DCF00 best shape 0.94 (next 0.77); aligned none
+sub_824DAF98  829BFBF8  D3DResource_GetType: TFU 822DC898 best shape 1.00 (next 0.32); aligned none
+sub_824D2520  829C6028  D3DSurface_GetDesc: TFU 822DC258 aligned 0.97; best shape 829C6028 0.97 (next 0.48)
+sub_824D25D8  829C60C0  D3DVolume_GetDesc: TFU 822DC310 aligned 0.94; best shape 829C60C0 0.94 (next 0.70)
+sub_824D1258  829C4E68  D3D_Get2DSurfaceDesc: hand: link order: before Get3DSurfaceDesc 829C4F68, 0x100 long as TFU's 822DAF90
+sub_8263E970  -         D3D_Get2DSurfaceDesc_Thunk: TFU leaves it unhooked or has no such line
+sub_824D1358  829C4F68  D3D_Get3DSurfaceDesc: TFU 822DB090 best shape 0.61 (next 0.59, clear margin or aligned); aligned 829C4F68 0.61
+sub_8263E978  -         D3D_Get3DSurfaceDesc_Thunk: TFU leaves it unhooked or has no such line
+sub_824D0E90  829C4A98  D3D_GetLevelLayout: TFU 822DABC8 best shape 0.56 (next 0.15, clear margin or aligned); aligned none
+sub_824D1458  829C5068  D3D_GetSubresourceLayout: TFU 822DB190 best shape 0.54 (next 0.20, clear margin or aligned); aligned none
+sub_824D2080  829C5C20  D3DBaseTexture_GetLevelCount: TFU 822DBDB8 aligned 1.00; best shape 829C5C20 1.00 (next 0.60)
+sub_8263E960  -         D3DArrayTexture_GetArraySize: TFU leaves it unhooked or has no such line
+sub_824D06E8  -         D3DArrayTexture_UnlockRect: hand: folded with D3DSurface_UnlockRect: MUA2 has one 0x18 function 829C4308 where TFU has two (822DA420, 822DA438)
+sub_824DB8B8  829BFF78  D3DConstantBuffer_Unlock: TFU 822DD1F0 best shape 1.00 (next 0.67); aligned none
+sub_824D2090  829C5C30  D3DTexture_GetSurfaceLevel: TFU 822DBDD0 best shape 0.67 (next 0.63, clear margin or aligned); aligned 829C5C30 0.67
+sub_824D2160  829C5D08  D3DCubeTexture_GetCubeMapSurface: TFU 822DBEA0 aligned 0.72; best shape 829C5D08 0.72 (next 0.67)
+sub_824D2228  -         D3DVolumeTexture_GetVolumeLevel: hand: not linked: between GetCubeMapSurface and CreateTexture MUA2 has two 8-byte stubs only
+sub_824DB698  -         D3DDevice_CreateVertexBuffer: hand: not linked: the game's buffer paths (8226F5B8, 8226ECA0) build headers through 829E1158 / 829E11F0 (memset only), no allocator pair
+sub_824DB7C0  -         D3DDevice_CreateIndexBuffer: hand: not linked: as CreateVertexBuffer
+sub_824D22D8  829C5DD0  D3DDevice_CreateTexture: TFU 822DC010 aligned 0.94; best shape 829C5DD0 0.94 (next 0.39)
+sub_824D1B18  829C56B8  D3D_SetTextureHeader: TFU 822DB850 best shape 0.56 (next 0.12, clear margin or aligned); aligned none
+sub_824D09C8  829C45D0  D3D_FindTextureSize: TFU 822DA700 aligned 0.88; best shape 829C45D0 0.88 (next 0.21)
+sub_824D0820  829C4428  D3D_GetMaxMipLevels: hand: link order: between BlockSizeOfGpuFormat and AlignTextureDimensions, 0x88 long as TFU's
+sub_824D0650  829C41D0  D3D_GetTextureDimensions: TFU 822DA388 aligned 0.92; best shape 829C41D0 0.92 (next 0.77)
+sub_8263DCA8  -         D3D_GetGpuTextureDimensions: TFU leaves it unhooked or has no such line
+sub_824D0788  829C4390  D3D_BlockSizeOfGpuFormat: TFU 822DA4C0 aligned 1.00; best shape 829C4390 1.00 (next 0.36)
+sub_824D08A8  829C44B0  D3D_AlignTextureDimensions: TFU 822DA5E0 best shape 0.56 (next 0.23, clear margin or aligned); aligned none
+sub_824D0D38  829C4940  D3D_GetMipTailLevelOffsetCoords: TFU 822DAA70 best shape 0.53 (next 0.17, clear margin or aligned); aligned none
+sub_824D6120  829C2350  D3DDevice_CreateVertexShader: TFU 822E57B8 best shape 0.93 (next 0.62); aligned none
+sub_824D6010  829C2168  D3DDevice_CreatePixelShader: hand: calls the allocator pair 829BADD8 / 829BAE70 and memcpy as TFU's 822E56A8; called by game code; before XGRegisterVertexShader 829C2258 and CreateVertexShader 829C2350 (which calls 829C2258)
+sub_824D4C50  829C1EC0  D3DDevice_CreateVertexDeclaration: TFU 822E41A0 best shape 0.85 (next 0.59, clear margin or aligned); aligned none
+sub_8263FBD0  -         D3DVertexShader_Bind: no TFU line
+sub_824D4838  829C2258  XGRegisterVertexShader: TFU 822E3D88 best shape 0.68 (next 0.26, clear margin or aligned); aligned none
+sub_826375A0  -         XGRegisterPixelShader: TFU leaves it unhooked or has no such line
+sub_824DC2F8  829BCAA8  D3DDevice_SetRenderState_ZEnable: render state 10 setter (MUA2 table record 10)
+sub_824DC368  829BCB18  D3DDevice_SetRenderState_ZFunc: render state 11 setter (MUA2 table record 11)
+sub_824DC338  829BCAE8  D3DDevice_SetRenderState_ZWriteEnable: render state 12 setter (MUA2 table record 12)
+sub_824DBBD8  829BC3B0  D3DDevice_SetRenderState_FillMode: render state 13 setter (MUA2 table record 13)
+sub_824DBBA8  829BC380  D3DDevice_SetRenderState_CullMode: render state 14 setter (MUA2 table record 14)
+sub_824DBC40  829BC418  D3DDevice_SetRenderState_AlphaBlendEnable: render state 15 setter (MUA2 table record 15)
+sub_824DBFD0  829BC7A8  D3DDevice_SetRenderState_SeparateAlphaBlendEnable: render state 16 setter (MUA2 table record 16)
+sub_824DC100  829BC8D0  D3DDevice_SetRenderState_BlendFactor: render state 17 setter (MUA2 table record 17)
+sub_824DBD60  829BC538  D3DDevice_SetRenderState_SrcBlend: render state 18 setter (MUA2 table record 18)
+sub_824DBDF0  829BC5C8  D3DDevice_SetRenderState_DestBlend: render state 19 setter (MUA2 table record 19)
+sub_824DBCD0  829BC4A8  D3DDevice_SetRenderState_BlendOp: render state 20 setter (MUA2 table record 20)
+sub_824DBEF0  829BC6C8  D3DDevice_SetRenderState_SrcBlendAlpha: render state 21 setter (MUA2 table record 21)
+sub_824DBF60  829BC738  D3DDevice_SetRenderState_DestBlendAlpha: render state 22 setter (MUA2 table record 22)
+sub_824DBE80  829BC658  D3DDevice_SetRenderState_BlendOpAlpha: render state 23 setter (MUA2 table record 23)
+sub_824DBC08  829BC3E0  D3DDevice_SetRenderState_AlphaTestEnable: render state 24 setter (MUA2 table record 24)
+sub_824DC068  829BC840  D3DDevice_SetRenderState_AlphaRef: render state 25 setter (MUA2 table record 25)
+sub_824DC0D0  829BC8A0  D3DDevice_SetRenderState_AlphaFunc: render state 26 setter (MUA2 table record 26)
+sub_824DC3A0  829BCB50  D3DDevice_SetRenderState_StencilEnable: render state 27 setter (MUA2 table record 27)
+sub_824DC3E0  829BCB90  D3DDevice_SetRenderState_TwoSidedStencilMode: render state 28 setter (MUA2 table record 28)
+sub_824DC448  829BCBF8  D3DDevice_SetRenderState_StencilFail: render state 29 setter (MUA2 table record 29)
+sub_824DC480  829BCC30  D3DDevice_SetRenderState_StencilZFail: render state 30 setter (MUA2 table record 30)
+sub_824DC4B8  829BCC68  D3DDevice_SetRenderState_StencilPass: render state 31 setter (MUA2 table record 31)
+sub_824DC418  829BCBC8  D3DDevice_SetRenderState_StencilFunc: render state 32 setter (MUA2 table record 32)
+sub_824DC5B8  829BCD68  D3DDevice_SetRenderState_StencilRef: render state 33 setter (MUA2 table record 33)
+sub_824DC5D8  829BCD88  D3DDevice_SetRenderState_StencilMask: render state 34 setter (MUA2 table record 34)
+sub_824DC5F8  829BCDA8  D3DDevice_SetRenderState_StencilWriteMask: render state 35 setter (MUA2 table record 35)
+sub_824DC518  829BCCC8  D3DDevice_SetRenderState_CCWStencilFail: render state 36 setter (MUA2 table record 36)
+sub_824DC550  829BCD00  D3DDevice_SetRenderState_CCWStencilZFail: render state 37 setter (MUA2 table record 37)
+sub_824DC588  829BCD38  D3DDevice_SetRenderState_CCWStencilPass: render state 38 setter (MUA2 table record 38)
+sub_824DC4E8  829BCC98  D3DDevice_SetRenderState_CCWStencilFunc: render state 39 setter (MUA2 table record 39)
+sub_824DC618  829BCDC8  D3DDevice_SetRenderState_CCWStencilRef: render state 40 setter (MUA2 table record 40)
+sub_824DC638  829BCDE8  D3DDevice_SetRenderState_CCWStencilMask: render state 41 setter (MUA2 table record 41)
+sub_824DC658  829BCE08  D3DDevice_SetRenderState_CCWStencilWriteMask: render state 42 setter (MUA2 table record 42)
+sub_824DC678  829BCE28  D3DDevice_SetRenderState_ClipPlaneEnable: render state 43 setter (MUA2 table record 43)
+sub_824DC9A0  829BD158  D3DDevice_SetRenderState_PointSize: render state 44 setter (MUA2 table record 44)
+sub_824DCA00  829BD1B0  D3DDevice_SetRenderState_PointSizeMin: render state 45 setter (MUA2 table record 45)
+sub_824DC990  829BD148  D3DDevice_SetRenderState_PointSpriteEnable: render state 46 setter (MUA2 table record 46)
+sub_824DCA58  829BD200  D3DDevice_SetRenderState_PointSizeMax: render state 47 setter (MUA2 table record 47)
+sub_824DC840  829BCFF8  D3DDevice_SetRenderState_MultiSampleAntiAlias: render state 48 setter (MUA2 table record 48)
+sub_824DC870  829BD028  D3DDevice_SetRenderState_MultiSampleMask: render state 49 setter (MUA2 table record 49)
+sub_824DE720  829BEE80  D3DDevice_SetRenderState_ScissorTestEnable: render state 50 setter (MUA2 table record 50)
+sub_824DC6D0  829BCE88  D3DDevice_SetRenderState_SlopeScaleDepthBias: render state 51 setter (MUA2 table record 51)
+sub_824DC798  829BCF50  D3DDevice_SetRenderState_DepthBias: render state 52 setter (MUA2 table record 52)
+sub_824DC890  829BD048  D3DDevice_SetRenderState_ColorWriteEnable: render state 53 setter (MUA2 table record 53)
+sub_824DC8D0  829BD088  D3DDevice_SetRenderState_ColorWriteEnable1: render state 54 setter (MUA2 table record 54)
+sub_824DC910  829BD0C8  D3DDevice_SetRenderState_ColorWriteEnable2: render state 55 setter (MUA2 table record 55)
+sub_824DC950  829BD108  D3DDevice_SetRenderState_ColorWriteEnable3: render state 56 setter (MUA2 table record 56)
+sub_824DD190  829BD8D0  D3DDevice_SetRenderState_TessellationMode: render state 57 setter (MUA2 table record 57)
+sub_824DD120  829BD860  D3DDevice_SetRenderState_MinTessellationLevel: render state 58 setter (MUA2 table record 58)
+sub_824DD158  829BD898  D3DDevice_SetRenderState_MaxTessellationLevel: render state 59 setter (MUA2 table record 59)
+sub_824DCAB0  829BD250  D3DDevice_SetRenderState_Wrap0: render state 60 setter (MUA2 table record 60)
+sub_824DCAD0  829BD270  D3DDevice_SetRenderState_Wrap1: render state 61 setter (MUA2 table record 61)
+sub_824DCAF8  829BD298  D3DDevice_SetRenderState_Wrap2: render state 62 setter (MUA2 table record 62)
+sub_824DCB20  829BD2C0  D3DDevice_SetRenderState_Wrap3: render state 63 setter (MUA2 table record 63)
+sub_824DCB48  829BD2E8  D3DDevice_SetRenderState_Wrap4: render state 64 setter (MUA2 table record 64)
+sub_824DCB70  829BD310  D3DDevice_SetRenderState_Wrap5: render state 65 setter (MUA2 table record 65)
+sub_824DCB98  829BD338  D3DDevice_SetRenderState_Wrap6: render state 66 setter (MUA2 table record 66)
+sub_824DCBC0  829BD360  D3DDevice_SetRenderState_Wrap7: render state 67 setter (MUA2 table record 67)
+sub_824DCBE0  829BD380  D3DDevice_SetRenderState_Wrap8: render state 68 setter (MUA2 table record 68)
+sub_824DCC00  829BD3A0  D3DDevice_SetRenderState_Wrap9: render state 69 setter (MUA2 table record 69)
+sub_824DCC28  829BD3C8  D3DDevice_SetRenderState_Wrap10: render state 70 setter (MUA2 table record 70)
+sub_824DCC50  829BD3F0  D3DDevice_SetRenderState_Wrap11: render state 71 setter (MUA2 table record 71)
+sub_824DCC78  829BD418  D3DDevice_SetRenderState_Wrap12: render state 72 setter (MUA2 table record 72)
+sub_824DCCA0  829BD440  D3DDevice_SetRenderState_Wrap13: render state 73 setter (MUA2 table record 73)
+sub_824DCCC8  829BD468  D3DDevice_SetRenderState_Wrap14: render state 74 setter (MUA2 table record 74)
+sub_824DCCF0  829BD490  D3DDevice_SetRenderState_Wrap15: render state 75 setter (MUA2 table record 75)
+sub_824DCE10  829BD5B0  D3DDevice_SetRenderState_ViewportEnable: render state 76 setter (MUA2 table record 76)
+sub_824DCE60  829BD600  D3DDevice_SetRenderState_HighPrecisionBlendEnable: render state 77 setter (MUA2 table record 77)
+sub_824DCF10  829BD698  D3DDevice_SetRenderState_HighPrecisionBlendEnable1: render state 78 setter (MUA2 table record 78)
+sub_824DCFC0  829BD730  D3DDevice_SetRenderState_HighPrecisionBlendEnable2: render state 79 setter (MUA2 table record 79)
+sub_824DD070  829BD7C8  D3DDevice_SetRenderState_HighPrecisionBlendEnable3: render state 80 setter (MUA2 table record 80)
+sub_824DD1C8  829BD908  D3DDevice_SetRenderState_HalfPixelOffset: render state 81 setter (MUA2 table record 81)
+sub_824DD200  829BD940  D3DDevice_SetRenderState_PrimitiveResetEnable: render state 82 setter (MUA2 table record 82)
+sub_824DD230  829BD970  D3DDevice_SetRenderState_PrimitiveResetIndex: render state 83 setter (MUA2 table record 83)
+sub_824DD258  829BD998  D3DDevice_SetRenderState_AlphaToMaskEnable: render state 84 setter (MUA2 table record 84)
+sub_824DD288  829BD9C8  D3DDevice_SetRenderState_AlphaToMaskOffsets: render state 85 setter (MUA2 table record 85)
+sub_824DD2C0  829BD9F0  D3DDevice_SetRenderState_GuardBand_X: render state 86 setter (MUA2 table record 86)
+sub_824DD2F0  829BDA20  D3DDevice_SetRenderState_GuardBand_Y: render state 87 setter (MUA2 table record 87)
+sub_824DD320  829BDA50  D3DDevice_SetRenderState_DiscardBand_X: render state 88 setter (MUA2 table record 88)
+sub_824DD348  829BDA78  D3DDevice_SetRenderState_DiscardBand_Y: render state 89 setter (MUA2 table record 89)
+sub_824DD410  829BDB40  D3DDevice_SetRenderState_HiStencilEnable: render state 90 setter (MUA2 table record 90)
+sub_824DD440  829BDB70  D3DDevice_SetRenderState_HiStencilWriteEnable: render state 91 setter (MUA2 table record 91)
+sub_824DD470  829BDBA0  D3DDevice_SetRenderState_HiStencilFunc: render state 92 setter (MUA2 table record 92)
+sub_824DD4A0  829BDBD0  D3DDevice_SetRenderState_HiStencilRef: render state 93 setter (MUA2 table record 93)
+sub_824DD4C0  829BDBF0  D3DDevice_SetRenderState_PresentInterval: render state 94 setter (MUA2 table record 94)
+sub_824DD4D0  829BDC00  D3DDevice_SetRenderState_PresentImmediateThreshold: render state 95 setter (MUA2 table record 95)
+sub_824DD378  829BDAA8  D3DDevice_SetRenderState_HiZEnable: render state 96 setter (MUA2 table record 96)
+sub_824DD3A8  829BDAD8  D3DDevice_SetRenderState_HiZWriteEnable: render state 97 setter (MUA2 table record 97)
+sub_824DC220  829BC9D0  D3DDevice_SetRenderState_LastPixel: render state 98 setter (MUA2 table record 98)
+sub_824DC258  829BCA08  D3DDevice_SetRenderState_LineWidth: render state 99 setter (MUA2 table record 99)
+sub_824DC2C8  829BCA78  D3DDevice_SetRenderState_Buffer2Frames: render state 100 setter (MUA2 table record 100)
+sub_824DDC30  829BE398  D3DDevice_SetSamplerState_AddressU: sampler state 0 setter (MUA2 table record 0)
+sub_824DDC80  829BE3E8  D3DDevice_SetSamplerState_AddressV: sampler state 1 setter (MUA2 table record 1)
+sub_824DDCD0  829BE438  D3DDevice_SetSamplerState_AddressW: sampler state 2 setter (MUA2 table record 2)
+sub_824DDBC0  829BE328  D3DDevice_SetSamplerState_BorderColor: sampler state 3 setter (MUA2 table record 3)
+sub_824DD680  829BDDC8  D3DDevice_SetSamplerState_MagFilter: sampler state 4 setter (MUA2 table record 4)
+sub_824DD4F0  829BDC20  D3DDevice_SetSamplerState_MinFilter: sampler state 5 setter (MUA2 table record 5)
+sub_824DD810  829BDF68  D3DDevice_SetSamplerState_MipFilter: sampler state 6 setter (MUA2 table record 6)
+sub_824DDA20  829BE188  D3DDevice_SetSamplerState_MipMapLodBias: sampler state 7 setter (MUA2 table record 7)
+sub_824DDAC0  829BE228  D3DDevice_SetSamplerState_MaxMipLevel: sampler state 8 setter (MUA2 table record 8)
+sub_824DD900  829BE068  D3DDevice_SetSamplerState_MaxAnisotropy: sampler state 9 setter (MUA2 table record 9)
+sub_824DD778  829BDEC8  D3DDevice_SetSamplerState_MagFilterZ: sampler state 10 setter (MUA2 table record 10)
+sub_824DD5E8  829BDD20  D3DDevice_SetSamplerState_MinFilterZ: sampler state 11 setter (MUA2 table record 11)
+sub_824DD868  829BDFC0  D3DDevice_SetSamplerState_SeparateZFilterEnable: sampler state 12 setter (MUA2 table record 12)
+sub_824DDB40  829BE2A8  D3DDevice_SetSamplerState_MinMipLevel: sampler state 13 setter (MUA2 table record 13)
+sub_824DDD20  829BE488  D3DDevice_SetSamplerState_TrilinearThreshold: sampler state 14 setter (MUA2 table record 14)
+sub_824DD978  829BE0E0  D3DDevice_SetSamplerState_AnisotropyBias: sampler state 15 setter (MUA2 table record 15)
+sub_824DDD78  829BE4E0  D3DDevice_SetSamplerState_HGradientExpBias: sampler state 16 setter (MUA2 table record 16)
+sub_824DDDD0  829BE538  D3DDevice_SetSamplerState_VGradientExpBias: sampler state 17 setter (MUA2 table record 17)
+sub_824DDE28  829BE590  D3DDevice_SetSamplerState_WhiteBorderColorW: sampler state 18 setter (MUA2 table record 18)
+sub_824DDE80  829BE5E8  D3DDevice_SetSamplerState_PointBorderEnable: sampler state 19 setter (MUA2 table record 19)
+sub_824D2640  829C6108  D3DDevice_SetTexture: TFU 822DC378 best shape 0.46 (next 0.30, clear margin or aligned); aligned none
+sub_824A3D40  -         D3DDevice_SetTexture_Inline: no TFU line
+sub_824DDFE0  829BE740  D3DDevice_SetStreamSource: TFU 822D72B0 best shape 0.57 (next 0.43, clear margin or aligned); aligned none
+sub_824DE188  829BE860  D3DDevice_SetIndices: TFU 822D7458 aligned 0.72; best shape 829BE860 0.72 (next 0.44)
+sub_824D4B48  829C1DB8  D3DDevice_SetVertexDeclaration: TFU 822E4098 best shape 1.00 (next 0.83); aligned none
+sub_824DE730  829BEE90  D3DDevice_SetViewport: hand: link order: after D3D_SetViewport 829BEC28, 0x80 long as TFU's 822D7AC8 (0x80); best shape 0.44
+sub_824DE4B8  829BEC28  D3D_SetViewport: TFU 822D7850 best shape 0.65 (next 0.36, clear margin or aligned); aligned 829BEC28 0.65
+sub_824DDEE0  829BE648  D3DDevice_SetScissorRect: TFU 822D71B0 best shape 0.62 (next 0.25, clear margin or aligned); aligned 829BE648 0.62
+sub_824DB8C8  829BC090  D3D_SetSurfaceClip: hand: callers SetScissorRect, ResetAllState, CleanupGprAllocationSetup, Resolve (TFU 822D4B98's callers: the same four and one more)
+sub_824DE868  829BEFC0  D3DDevice_SetRenderTarget: TFU 822D7C00 best shape 0.59 (next 0.38, clear margin or aligned); aligned none
+sub_824DEBD0  829BF310  D3DDevice_SetDepthStencilSurface: TFU 822D7F68 aligned 0.87; best shape 829BF310 0.87 (next 0.38)
+sub_824DE7D0  829BEF30  D3D_SetSurfaceInfo: hand: link order: TFU 822D7B48 (0x20) + 822D7B68 (0x98) = MUA2 829BEF10 (0x20) + 829BEF30 (0x90), before SetRenderTarget 829BEFC0 (its only callee)
+sub_824EFA58  829C9610  D3DDevice_SetPredication: TFU 822F3570 best shape 0.90 (next 0.41); aligned none
+sub_826411C0  -         D3DDevice_SetCommandBufferPredication: TFU leaves it unhooked or has no such line
+sub_824D4CD8  829C1F40  D3DDevice_SetShaderGPRAllocation: TFU 822E4228 best shape 0.50 (next 0.31, clear margin or aligned); aligned none
+sub_824D3FE0  829C1558  D3D_CleanupGprAllocationSetup: TFU 822E3540 best shape 0.77 (next 0.15, clear margin or aligned); aligned none
+sub_824E67C8  829C75E0  D3DDevice_SetScreenExtentQueryMode: TFU 822DE9F0 aligned 0.82; best shape 829C75E0 0.82 (next 0.70)
+sub_824D0488  829BBC88  D3DDevice_UnsetAll: TFU 822D85F8 best shape 0.93 (next 0.34); aligned none
+sub_824DE3C0  829BEB30  D3D_ResetAllState: TFU 822D7758 best shape 0.58 (next 0.35, clear margin or aligned); aligned none
+sub_82634B90  -         D3D_InvalidateConstants: TFU leaves it unhooked or has no such line
+sub_824E0518  829C3CC8  D3DDevice_BlockUntilIdle: TFU 822D9E70 aligned 0.87; best shape 829C3CC8 0.87 (next 0.56)
+sub_82636EC8  -         D3DDevice_SetRenderTarget_Thunk: TFU leaves it unhooked or has no such line
+sub_82636ED0  -         D3DDevice_GetRenderTarget: TFU leaves it unhooked or has no such line
+sub_82636F10  -         D3DDevice_GetDepthStencilSurface: TFU leaves it unhooked or has no such line
+sub_82636E40  -         D3DDevice_GetStreamSource: TFU leaves it unhooked or has no such line
+sub_82244B18  -         D3DDevice_GetViewport: TFU leaves it unhooked or has no such line
+sub_826370E8  -         D3DDevice_SetClipPlane: TFU leaves it unhooked or has no such line
+sub_82637138  -         D3DDevice_SetVertexFetchConstant: TFU leaves it unhooked or has no such line
+sub_824D4470  829C1890  D3DDevice_SetVertexShaderConstantB: hand: link order: two 0x60 functions 829C1890 / 829C18F0 as TFU's 822E39C0 (VS) / 822E3A20 (PS)
+sub_824D44D0  829C18F0  D3DDevice_SetPixelShaderConstantB: hand: as above
+sub_826374B0  829C1950  D3DDevice_SetVertexShaderConstantI: hand: tools/mua2_d3d_sweep.py: called by the game (82273878); writes data bytes repacked to device (start + 2536) * 4 = 0x27A0 + 4 * start, the word the hook body writes (SetShaderConstantsI base 0x27A0); args r3-r6 as the hook's
+sub_82637500  829C19A0  D3DDevice_SetPixelShaderConstantI: hand: as above at (start + 2552) * 4 = 0x27E0 + 4 * start (the hook's PS base 0x27E0)
+sub_8263ED90  -         D3DDevice_EndIndexedVertices: TFU leaves it unhooked or has no such line
+sub_824DC330  829BCAE0  D3DDevice_GetRenderState_ZEnable: render state 10 getter (MUA2 table record 10)
+sub_824DC390  829BCB40  D3DDevice_GetRenderState_ZFunc: render state 11 getter (MUA2 table record 11)
+sub_824DC358  829BCB08  D3DDevice_GetRenderState_ZWriteEnable: render state 12 getter (MUA2 table record 12)
+sub_824DBBF8  829BC3D0  D3DDevice_GetRenderState_FillMode: render state 13 getter (MUA2 table record 13)
+sub_824DBBC8  829BC3A0  D3DDevice_GetRenderState_CullMode: render state 14 getter (MUA2 table record 14)
+sub_824DBCC0  829BC498  D3DDevice_GetRenderState_AlphaBlendEnable: render state 15 getter (MUA2 table record 15)
+sub_824DC058  829BC830  D3DDevice_GetRenderState_SeparateAlphaBlendEnable: render state 16 getter (MUA2 table record 16)
+sub_824DC1A0  829BC960  D3DDevice_GetRenderState_BlendFactor: render state 17 getter (MUA2 table record 17)
+sub_824DBDE0  829BC5B8  D3DDevice_GetRenderState_SrcBlend: render state 18 getter (MUA2 table record 18)
+sub_824DBE70  829BC648  D3DDevice_GetRenderState_DestBlend: render state 19 getter (MUA2 table record 19)
+sub_824DBD50  829BC528  D3DDevice_GetRenderState_BlendOp: render state 20 getter (MUA2 table record 20)
+sub_824DBF50  829BC728  D3DDevice_GetRenderState_SrcBlendAlpha: render state 21 getter (MUA2 table record 21)
+sub_824DBFC0  829BC798  D3DDevice_GetRenderState_DestBlendAlpha: render state 22 getter (MUA2 table record 22)
+sub_824DBEE0  829BC6B8  D3DDevice_GetRenderState_BlendOpAlpha: render state 23 getter (MUA2 table record 23)
+sub_824DBC30  829BC408  D3DDevice_GetRenderState_AlphaTestEnable: render state 24 getter (MUA2 table record 24)
+sub_824DC0A0  829BC878  D3DDevice_GetRenderState_AlphaRef: render state 25 getter (MUA2 table record 25)
+sub_824DC0F0  829BC8C0  D3DDevice_GetRenderState_AlphaFunc: render state 26 getter (MUA2 table record 26)
+sub_824DC3D8  829BCB88  D3DDevice_GetRenderState_StencilEnable: render state 27 getter (MUA2 table record 27)
+sub_824DC408  829BCBB8  D3DDevice_GetRenderState_TwoSidedStencilMode: render state 28 getter (MUA2 table record 28)
+sub_824DC470  829BCC20  D3DDevice_GetRenderState_StencilFail: render state 29 getter (MUA2 table record 29)
+sub_824DC4A8  829BCC58  D3DDevice_GetRenderState_StencilZFail: render state 30 getter (MUA2 table record 30)
+sub_824DC4D8  829BCC88  D3DDevice_GetRenderState_StencilPass: render state 31 getter (MUA2 table record 31)
+sub_824DC438  829BCBE8  D3DDevice_GetRenderState_StencilFunc: render state 32 getter (MUA2 table record 32)
+sub_824DC5D0  829BCD80  D3DDevice_GetRenderState_StencilRef: render state 33 getter (MUA2 table record 33)
+sub_824DC5F0  829BCDA0  D3DDevice_GetRenderState_StencilMask: render state 34 getter (MUA2 table record 34)
+sub_824DC610  829BCDC0  D3DDevice_GetRenderState_StencilWriteMask: render state 35 getter (MUA2 table record 35)
+sub_824DC540  829BCCF0  D3DDevice_GetRenderState_CCWStencilFail: render state 36 getter (MUA2 table record 36)
+sub_824DC578  829BCD28  D3DDevice_GetRenderState_CCWStencilZFail: render state 37 getter (MUA2 table record 37)
+sub_824DC5A8  829BCD58  D3DDevice_GetRenderState_CCWStencilPass: render state 38 getter (MUA2 table record 38)
+sub_824DC508  829BCCB8  D3DDevice_GetRenderState_CCWStencilFunc: render state 39 getter (MUA2 table record 39)
+sub_824DC630  829BCDE0  D3DDevice_GetRenderState_CCWStencilRef: render state 40 getter (MUA2 table record 40)
+sub_824DC650  829BCE00  D3DDevice_GetRenderState_CCWStencilMask: render state 41 getter (MUA2 table record 41)
+sub_824DC670  829BCE20  D3DDevice_GetRenderState_CCWStencilWriteMask: render state 42 getter (MUA2 table record 42)
+sub_824DC6B8  829BCE70  D3DDevice_GetRenderState_ClipPlaneEnable: render state 43 getter (MUA2 table record 43)
+sub_824DC9F0  829BD1A0  D3DDevice_GetRenderState_PointSize: render state 44 getter (MUA2 table record 44)
+sub_824DCA48  829BD1F0  D3DDevice_GetRenderState_PointSizeMin: render state 45 getter (MUA2 table record 45)
+sub_824DC998  829BD150  D3DDevice_GetRenderState_PointSpriteEnable: render state 46 getter (MUA2 table record 46)
+sub_824DCAA0  829BD240  D3DDevice_GetRenderState_PointSizeMax: render state 47 getter (MUA2 table record 47)
+sub_824DC860  829BD018  D3DDevice_GetRenderState_MultiSampleAntiAlias: render state 48 getter (MUA2 table record 48)
+sub_824DC888  829BD040  D3DDevice_GetRenderState_MultiSampleMask: render state 49 getter (MUA2 table record 49)
+sub_824DC6C8  829BCE80  D3DDevice_GetRenderState_ScissorTestEnable: render state 50 getter (MUA2 table record 50)
+sub_824DC778  829BCF30  D3DDevice_GetRenderState_SlopeScaleDepthBias: render state 51 getter (MUA2 table record 51)
+sub_824DC830  829BCFE8  D3DDevice_GetRenderState_DepthBias: render state 52 getter (MUA2 table record 52)
+sub_824DC8C8  829BD080  D3DDevice_GetRenderState_ColorWriteEnable: render state 53 getter (MUA2 table record 53)
+sub_824DC908  829BD0C0  D3DDevice_GetRenderState_ColorWriteEnable1: render state 54 getter (MUA2 table record 54)
+sub_824DC948  829BD100  D3DDevice_GetRenderState_ColorWriteEnable2: render state 55 getter (MUA2 table record 55)
+sub_824DC988  829BD140  D3DDevice_GetRenderState_ColorWriteEnable3: render state 56 getter (MUA2 table record 56)
+sub_824DD1B8  829BD8F8  D3DDevice_GetRenderState_TessellationMode: render state 57 getter (MUA2 table record 57)
+sub_824DD148  829BD888  D3DDevice_GetRenderState_MinTessellationLevel: render state 58 getter (MUA2 table record 58)
+sub_824DD180  829BD8C0  D3DDevice_GetRenderState_MaxTessellationLevel: render state 59 getter (MUA2 table record 59)
+sub_824DCD10  829BD4B0  D3DDevice_GetRenderState_Wrap0: render state 60 getter (MUA2 table record 60)
+sub_824DCD20  829BD4C0  D3DDevice_GetRenderState_Wrap1: render state 61 getter (MUA2 table record 61)
+sub_824DCD30  829BD4D0  D3DDevice_GetRenderState_Wrap2: render state 62 getter (MUA2 table record 62)
+sub_824DCD40  829BD4E0  D3DDevice_GetRenderState_Wrap3: render state 63 getter (MUA2 table record 63)
+sub_824DCD50  829BD4F0  D3DDevice_GetRenderState_Wrap4: render state 64 getter (MUA2 table record 64)
+sub_824DCD60  829BD500  D3DDevice_GetRenderState_Wrap5: render state 65 getter (MUA2 table record 65)
+sub_824DCD70  829BD510  D3DDevice_GetRenderState_Wrap6: render state 66 getter (MUA2 table record 66)
+sub_824DCD80  829BD520  D3DDevice_GetRenderState_Wrap7: render state 67 getter (MUA2 table record 67)
+sub_824DCD90  829BD530  D3DDevice_GetRenderState_Wrap8: render state 68 getter (MUA2 table record 68)
+sub_824DCDA0  829BD540  D3DDevice_GetRenderState_Wrap9: render state 69 getter (MUA2 table record 69)
+sub_824DCDB0  829BD550  D3DDevice_GetRenderState_Wrap10: render state 70 getter (MUA2 table record 70)
+sub_824DCDC0  829BD560  D3DDevice_GetRenderState_Wrap11: render state 71 getter (MUA2 table record 71)
+sub_824DCDD0  829BD570  D3DDevice_GetRenderState_Wrap12: render state 72 getter (MUA2 table record 72)
+sub_824DCDE0  829BD580  D3DDevice_GetRenderState_Wrap13: render state 73 getter (MUA2 table record 73)
+sub_824DCDF0  829BD590  D3DDevice_GetRenderState_Wrap14: render state 74 getter (MUA2 table record 74)
+sub_824DCE00  829BD5A0  D3DDevice_GetRenderState_Wrap15: render state 75 getter (MUA2 table record 75)
+sub_824DCE50  829BD5F0  D3DDevice_GetRenderState_ViewportEnable: render state 76 getter (MUA2 table record 76)
+sub_824DCF08  829BD690  D3DDevice_GetRenderState_HighPrecisionBlendEnable: render state 77 getter (MUA2 table record 77)
+sub_824DCFB8  829BD728  D3DDevice_GetRenderState_HighPrecisionBlendEnable1: render state 78 getter (MUA2 table record 78)
+sub_824DD068  829BD7C0  D3DDevice_GetRenderState_HighPrecisionBlendEnable2: render state 79 getter (MUA2 table record 79)
+sub_824DD118  829BD858  D3DDevice_GetRenderState_HighPrecisionBlendEnable3: render state 80 getter (MUA2 table record 80)
+sub_824DD1F0  829BD930  D3DDevice_GetRenderState_HalfPixelOffset: render state 81 getter (MUA2 table record 81)
+sub_824DD220  829BD960  D3DDevice_GetRenderState_PrimitiveResetEnable: render state 82 getter (MUA2 table record 82)
+sub_824DD250  829BD990  D3DDevice_GetRenderState_PrimitiveResetIndex: render state 83 getter (MUA2 table record 83)
+sub_824DD278  829BD9B8  D3DDevice_GetRenderState_AlphaToMaskEnable: render state 84 getter (MUA2 table record 84)
+sub_824DD2A8  829BD9E8  D3DDevice_GetRenderState_AlphaToMaskOffsets: render state 85 getter (MUA2 table record 85)
+sub_824DD2E8  829BDA18  D3DDevice_GetRenderState_GuardBand_X: render state 86 getter (MUA2 table record 86)
+sub_824DD318  829BDA48  D3DDevice_GetRenderState_GuardBand_Y: render state 87 getter (MUA2 table record 87)
+sub_824DD340  829BDA70  D3DDevice_GetRenderState_DiscardBand_X: render state 88 getter (MUA2 table record 88)
+sub_824DD370  829BDAA0  D3DDevice_GetRenderState_DiscardBand_Y: render state 89 getter (MUA2 table record 89)
+sub_824DD430  829BDB60  D3DDevice_GetRenderState_HiStencilEnable: render state 90 getter (MUA2 table record 90)
+sub_824DD460  829BDB90  D3DDevice_GetRenderState_HiStencilWriteEnable: render state 91 getter (MUA2 table record 91)
+sub_824DD490  829BDBC0  D3DDevice_GetRenderState_HiStencilFunc: render state 92 getter (MUA2 table record 92)
+sub_824DD4B8  829BDBE8  D3DDevice_GetRenderState_HiStencilRef: render state 93 getter (MUA2 table record 93)
+sub_824DD4C8  829BDBF8  D3DDevice_GetRenderState_PresentInterval: render state 94 getter (MUA2 table record 94)
+sub_824DD4E0  829BDC10  D3DDevice_GetRenderState_PresentImmediateThreshold: render state 95 getter (MUA2 table record 95)
+sub_824DD398  829BDAC8  D3DDevice_GetRenderState_HiZEnable: render state 96 getter (MUA2 table record 96)
+sub_824DD400  829BDB30  D3DDevice_GetRenderState_HiZWriteEnable: render state 97 getter (MUA2 table record 97)
+sub_824DC248  829BC9F8  D3DDevice_GetRenderState_LastPixel: render state 98 getter (MUA2 table record 98)
+sub_824DC298  829BCA48  D3DDevice_GetRenderState_LineWidth: render state 99 getter (MUA2 table record 99)
+sub_824DC2E8  829BCA98  D3DDevice_GetRenderState_Buffer2Frames: render state 100 getter (MUA2 table record 100)
+sub_824DDC68  829BE3D0  D3DDevice_GetSamplerState_AddressU: sampler state 0 getter (MUA2 table record 0)
+sub_824DDCB8  829BE420  D3DDevice_GetSamplerState_AddressV: sampler state 1 getter (MUA2 table record 1)
+sub_824DDD08  829BE470  D3DDevice_GetSamplerState_AddressW: sampler state 2 getter (MUA2 table record 2)
+sub_824DDC10  829BE370  D3DDevice_GetSamplerState_BorderColor: sampler state 3 getter (MUA2 table record 3)
+sub_824DD740  829BDE90  D3DDevice_GetSamplerState_MagFilter: sampler state 4 getter (MUA2 table record 4)
+sub_824DD5B0  829BDCE8  D3DDevice_GetSamplerState_MinFilter: sampler state 5 getter (MUA2 table record 5)
+sub_824DD850  829BDFA8  D3DDevice_GetSamplerState_MipFilter: sampler state 6 getter (MUA2 table record 6)
+sub_824DDA80  829BE1E8  D3DDevice_GetSamplerState_MipMapLodBias: sampler state 7 getter (MUA2 table record 7)
+sub_824DDB30  829BE298  D3DDevice_GetSamplerState_MaxMipLevel: sampler state 8 getter (MUA2 table record 8)
+sub_824DD968  829BE0D0  D3DDevice_GetSamplerState_MaxAnisotropy: sampler state 9 getter (MUA2 table record 9)
+sub_824DD800  829BDF58  D3DDevice_GetSamplerState_MagFilterZ: sampler state 10 getter (MUA2 table record 10)
+sub_824DD670  829BDDB8  D3DDevice_GetSamplerState_MinFilterZ: sampler state 11 getter (MUA2 table record 11)
+sub_824DD8F0  829BE058  D3DDevice_GetSamplerState_SeparateZFilterEnable: sampler state 12 getter (MUA2 table record 12)
+sub_824DDBB0  829BE318  D3DDevice_GetSamplerState_MinMipLevel: sampler state 13 getter (MUA2 table record 13)
+sub_824DDD60  829BE4C8  D3DDevice_GetSamplerState_TrilinearThreshold: sampler state 14 getter (MUA2 table record 14)
+sub_824DD9D8  829BE140  D3DDevice_GetSamplerState_AnisotropyBias: sampler state 15 getter (MUA2 table record 15)
+sub_824DDDB8  829BE520  D3DDevice_GetSamplerState_HGradientExpBias: sampler state 16 getter (MUA2 table record 16)
+sub_824DDE10  829BE578  D3DDevice_GetSamplerState_VGradientExpBias: sampler state 17 getter (MUA2 table record 17)
+sub_824DDE68  829BE5D0  D3DDevice_GetSamplerState_WhiteBorderColorW: sampler state 18 getter (MUA2 table record 18)
+sub_824DDEC8  829BE630  D3DDevice_GetSamplerState_PointBorderEnable: sampler state 19 getter (MUA2 table record 19)
+sub_824EFBC8  829C9780  D3DDevice_BeginTiling (raw): hand: TFU 822F36E0 (raw hook); stores the count r5 at TileCount 0x31D4 (TFU 0x31CC +8), keeps r4 / r6 / r7 / f1 / r9 as TFU's; game caller 8226C2F8
+sub_824F0150  829C9AF0  D3DDevice_EndTiling (raw): hand: TFU 822F3B78 (raw hook); reads r4-r7, f1, r9, r10 as TFU's; game caller 8226C610

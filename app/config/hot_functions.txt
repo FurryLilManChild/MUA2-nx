@@ -1,0 +1,2 @@
+# mua2-nx (2026-12-07): Katamari's entries taken out.
+# katamari-nx: empty until this game's console profile

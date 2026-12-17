@@ -1,0 +1,78 @@
+# Marvel: Ultimate Alliance 2 for the Switch: your options. Every other setting is built into the NRO
+# (app/mua2_switch_defaults.toml). Delete this file and the game writes it again at the next start.
+
+# Edge smoothing: SMAA on the 3D image (on), and the game's own MSAA samples per pixel: 1 (off, the default since
+# 2026-12-08, the user's choice: SMAA smooths the edges instead, less GPU work), or 2 (the game's own on the Xbox 360).
+banjo_renut_smaa = true
+msaa_level = 1
+
+# Frame rate cap: "Off" (the game's own pacing) or "30".
+frame_cap = "Off"
+
+# Auto CPU boost: raises the CPU clock (normally 1020 MHz) in busy scenes that drop under 30 fps, up to the limit
+# (1224, 1428, 1581 or 1785 MHz, the system's own boost clock), and back to normal when they pass. More battery while
+# boosted. false = the CPU stays at its normal clock.
+mua2_cpu_boost = true
+mua2_cpu_boost_max_mhz = 1785
+
+# Auto GPU boost: raises the GPU clock (normally 460.8 MHz in handheld) in busy scenes where the GPU holds the frame
+# rate back (most of all with frame generation on), up to 614 or 768 MHz (the docked clock). 0 = off.
+mua2_gpu_boost_max_mhz = 768
+
+# Shadows: "Console" (the Xbox 360's sun shadows) or "Low" (two thirds of the size, less GPU work).
+mua2_shadow_quality = "Console"
+
+# Frame generation (LSFG): 0 off, 1 = 30 x2, 2 = 25 x2, 3 = 20 x2. Needs the shader cache made from your own
+# Lossless.dll in sdmc:/config/lsfg, and the frame rate cap Off. true = the Performance network, false = Quality.
+renut_lsfg_mode = 0
+renut_lsfg_performance = true
+
+# The port menu opens with + and - held together, or with A+B+X+Y+L+R; + closes it.
+input_menu_combo_also = "PLUS+MINUS"
+
+# Face buttons by position, as on an Xbox pad (bottom = A). false = by letter.
+input_xbox_layout = true
+
+# Single Joy-Cons are held sideways, one per player.
+input_joycon_sideways = true
+# With it, a single Joy-Con's stick is turned for the sideways grip.
+input_joycon_sideways_stick = true
+
+# Button mapping for each player: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
+
+[input_p2]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""

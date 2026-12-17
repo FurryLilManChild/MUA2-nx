@@ -1,0 +1,100 @@
+mua2-nx: package notes (first Switch build, 2026-12-08)
+=======================================================
+
+What this build is
+------------------
+The first Switch NRO of Marvel: Ultimate Alliance 2. Renut's renderer on deko3d; the game code recompiled with the
+base's codegen options and post-codegen steps; 321 indirect calls promoted; the near-exact switches the PC censuses
+cleared are on (docs/mua2-near-exact.md). It has NOT been run on a console. The PC build of the same commit reaches
+gameplay with Renut (D3D12) and with the emulated GPU, at the game's 30 fps cap.
+
+Set-up (once)
+-------------
+1. Copy COPY_TO_SD_switch_mua2-nx\ to the SD card as sdmc:/switch/mua2-nx/ (only that folder is touched).
+2. Extract your own disc into sdmc:/switch/mua2-nx/game_root/ (default.xex, data\, movies\, packages\, sounds\ and
+   the rest; 6.6 GB, 1,699 files).
+3. Optional, DLC characters: put the DLC package files (the long hex-named files from the Juggernaut and More Awesome
+   Characters packs, as they come off an Xbox 360) in sdmc:/switch/mua2-nx/dlc/. They are read in place at every
+   start (nothing is unpacked); the log says "DLC: N package(s) read in place".
+4. Launch through title takeover: hold R while starting any game, then open mua2-nx from the homebrew menu.
+
+Console tests, in order (each one says what to send back)
+---------------------------------------------------------
+1. Boot: do the Bink logo movies play with their pictures (Marvel's red logo, then Activision's; the PC's Renut build
+   shows them), then the title screen and the main menu? Send sdmc:/switch/mua2-nx/logs/ (all of it).
+2. Shader preparation: the first start shows "Preparing shaders: N of M" before the game (5,299 variants: every recorded session plus the base's predictions for the rest of the game; the PC
+   run and the first console sessions). How long did it take? (the log's "[... shaders]" line has the time.)
+3. Menus: Play Game, Begin Story (with no save, "Continue" leads to a "no saved games" dialog: pick Begin Story),
+   difficulty, then Yes. Do the menus look as on the Xbox 360?
+4. Intro cutscene and the first level: is the 3D world drawn with its night colour grade (dark teal, warm street
+   lights, Iron Man red)? If it is black with only the HUD, the colour-grading LUT readback (mua2_renut_lut_readback)
+   is not working on deko3d: send the logs and, if you can, a screenshot.
+5. Frame rate: play the first level for 5 minutes; the log's "frame pacing" lines give the frame times. The game
+   caps itself at 30 fps.
+   Watch for this: in 5 of 11 long PC runs (after 1 to 2.5 minutes of fighting) the screen went solid green and
+   stayed so, at 30 fps with no sound effects (the game's render thread stops; its main loop keeps presenting
+   empty frames). If it happens, wait 10 seconds, then send the logs: after 2 s of empty frames the build writes
+   the blocked guest waits to logs/ (the "[blank]" lines) and the stall watchdog's dump to
+   logs/rex/banjo_profiler.log, by itself.
+6. Sound: music, voices and effects in the first level, in both speakers (stereo).
+7. After the session: send the logs folder and these two files from sdmc:/switch/mua2-nx/: pipeline_list.bin and
+   deko3d_shaders.bin (they grow the next build's shader cache, so fewer shaders compile while playing).
+
+Port menu
+---------
+Hold + and - together, or A+B+X+Y+L+R, to open it; + closes it. Its Settings tab has the FPS counter row (off by
+default). + or - pressed alone reaches the game 80 ms late, so the two pressed a little apart do not pause the game.
+
+What changed in this build (2026-12-09, PGO + LTO optimised)
+------------------------------------------------------------
+- Profile-guided and link-time optimisation: the compiler used the counts from your 10-minute recording session
+  (2026-12-09 14:52, about 7 minutes of heavy fights) to lay out and inline the hot code. Same game code and settings
+  as the eighth build otherwise: the picture is the same.
+- Thread placement (in mua2.toml): the XMA decoder and job workers 3 and 4 on core 3, the Main XThread at 0x3A.
+- Shader cache: 5,366 variants (your recording session's list merged in).
+Test: the same first-level fights as the eighth build (21 fps in heavy fights), a few minutes. Send logs\,
+pipeline_list.bin and deko3d_shaders.bin as usual. The pgo\ folder on the SD card is no longer needed.
+
+What changed in this build (2026-12-08, eighth)
+----------------------------------------------
+- The game's threads wait less in the system (the base's threading settings, step 7 k): your seventh run showed the
+  main game thread waiting on other threads 28 % of the time in fights, at 17 fps. Three changes:
+  - faster thread waits from the Sleeping Dogs port (built in, no setting);
+  - kernel_handle_lookup_striped = true in mua2.toml (handle lookups without a lock);
+  - kernel_critsec_direct_futex = true in mua2.toml (contended locks wait on Horizon's own wait).
+  Same results by design. If the game hangs or a fight freezes: set those two lines to false in mua2.toml and try
+  again; if it still hangs, the seventh package is the fallback (say so: the built-in part then goes off).
+- Shaders: 5,299 variants (287 more, from your last session).
+- To test: the same first-level fights as last time; the log's fps lines compare against the seventh's 17 fps.
+  Then, if you have time, one 5-minute profiled session (below, "Turning on a console profile") in a fight: the
+  next round of optimised functions comes from it.
+
+Seventh build (2026-12-08)
+--------------------------
+- Edges: the game's 2x MSAA off, SMAA on after MUA2's final image (your choice). Edges look slightly different.
+- Profiler off for play (it paused every thread at each sample; earlier fps numbers were measured with it on).
+- Shaders: 5,012 variants made ready at start (was 1,269), so far fewer compiles while playing; the first start
+  takes longer to prepare them.
+- 1,017 game functions as optimised copies (from your console profile). The 591 that run in the menus were checked
+  against the original code on the PC; the ones used in fights were not checked yet. They are compiled in place of
+  the game's code (no setting turns them off). If fights behave oddly (movement, damage, physics) or crash, say what
+  and where and send the logs: the next build then leaves the copies out to tell.
+
+Turning on a console profile
+----------------------------
+Copy configs/renut.toml over mua2.toml (logs, the CPU sampler switch_profile_stacks and the GPU marks on), play the
+scene to measure for 5 minutes or more, and send logs/ (rex_profile.log and the rest). mua2-nx.elf in this package
+maps the profile's addresses to functions. Copy configs/renut_play.toml back over mua2.toml to play normally.
+
+Known faults
+------------
+- (none on the picture known: the logo movies were black only with the PC's emulated GPU, not with Renut)
+- Two failed file opens in the log are the game probing for files the disc does not have (ng_movie.pkgb,
+  review_paths.xmlb): harmless.
+- No Opus decoder in this build (devkitPro's switch-libopus is not installed on the build PC): nothing in MUA2 uses
+  it (the media are not re-encoded).
+
+Files
+-----
+mua2-nx.elf          the unstripped ELF of this NRO (crash offsets and profiles map to it)
+source_<commit>.tgz  the source of this build (git archive; no game data, no generated code)

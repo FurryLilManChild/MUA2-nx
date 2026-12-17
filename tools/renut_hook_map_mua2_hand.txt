@@ -1,0 +1,39 @@
+# mua2-nx (2026-12-07): hand decisions over tools/mua2_hook_map.py's output (they win). `<hook name> <address or -> <evidence>`.
+# Evidence: the two blocks' function sizes in link order (out/renut_map/mua2_block.txt, TFU-nx-ult's XDK 2.0.6534 block
+# beside MUA2's 2.0.8276 one) and the call graphs of both generated trees (out/renut_map/cg.pkl, cg_tfu.pkl).
+D3DDevice_SetViewport                 829BEE90  link order: after D3D_SetViewport 829BEC28, 0x80 long as TFU's 822D7AC8 (0x80); best shape 0.44
+D3D_SetSurfaceInfo                    829BEF30  link order: TFU 822D7B48 (0x20) + 822D7B68 (0x98) = MUA2 829BEF10 (0x20) + 829BEF30 (0x90), before SetRenderTarget 829BEFC0 (its only callee)
+D3D_SetSurfaceClip                    829BC090  callers SetScissorRect, ResetAllState, CleanupGprAllocationSetup, Resolve (TFU 822D4B98's callers: the same four and one more)
+D3D_GetMaxMipLevels                   829C4428  link order: between BlockSizeOfGpuFormat and AlignTextureDimensions, 0x88 long as TFU's
+D3D_Get2DSurfaceDesc                  829C4E68  link order: before Get3DSurfaceDesc 829C4F68, 0x100 long as TFU's 822DAF90
+D3D_LockSurface                       829C5550  calls D3D_LockResource 829C09F0; before Lock2DSurface 829C5628 as in TFU
+D3D_Lock3DSurface                     -         not linked: after Lock2DSurface 829C5628 (0x90) comes SetTextureHeader 829C56B8 (0x2F8; TFU's 0x310)
+D3DArrayTexture_UnlockRect            829C4308  its body reads the texture's own +0x30 and +0x20 (no +0x18 parent): the texture form, as TFU 822DA420; the console crashed on 2026-12-08 with it hooked as the surface form (read of 0xFFFF0030)
+D3DSurface_UnlockRect                 -         not linked: MUA2 has one 0x18 function 829C4308 where TFU has two (822DA420, 822DA438), and it is the texture form
+D3DLineTexture_LockRect               829C5CE8  link order: after GetSurfaceLevel 829C5C30, before GetCubeMapSurface 829C5D08 (TFU 822DBE88 between the same two)
+D3DVolumeTexture_GetVolumeLevel       -         not linked: between GetCubeMapSurface and CreateTexture MUA2 has two 8-byte stubs only
+D3DSurface_LockRect                   -         not linked: SurfaceGetDesc 829C6028 is followed by VolumeGetDesc 829C60C0 (TFU has LockRect 822DC2F0 between)
+D3DVolume_LockBox                     -         not linked: VolumeGetDesc 829C60C0 is followed by SetTexture 829C6108 (TFU has LockBox 822DC358 between)
+D3D_LockResource                      829C09F0  called by VertexBuffer_Lock 829C0DB8, IndexBuffer_Lock 829C0E08 and LockSurface 829C5550
+D3D_UnlockResource                    829BFC88  called by VertexBuffer_Unlock 829BFF68, ConstantBuffer_Unlock 829BFF78 and UnlockRect 829C4308
+D3DVertexBuffer_Lock                  829C0DB8  0x50 as TFU's; calls LockResource; called by game code that then calls VertexBuffer_Unlock
+D3DIndexBuffer_Lock                   829C0E08  0x48 as TFU's; calls LockResource; its game caller 8226ECA0 calls ConstantBuffer_Unlock-shaped 829BFF78 after it
+D3DDevice_CreateVertexBuffer          -         not linked: the game's buffer paths (8226F5B8, 8226ECA0) build headers through 829E1158 / 829E11F0 (memset only), no allocator pair
+D3DDevice_CreateIndexBuffer           -         not linked: as CreateVertexBuffer
+D3DDevice_GetDeviceCaps               829BEA48  0x18 long, one call (829CF0B8), as TFU's 822DDBE8 (0x18, one call: memcpy); best shape 0.67
+D3DDevice_SetVertexShaderConstantB    829C1890  link order: two 0x60 functions 829C1890 / 829C18F0 as TFU's 822E39C0 (VS) / 822E3A20 (PS)
+D3DDevice_SetPixelShaderConstantB     829C18F0  as above
+D3DDevice_SetPixelShader              829C1A28  link order: TFU SetPixelShader 822E3B80 (0x1C0) before SetVertexShader 822E3E80 (0x1D0); MUA2 829C1A28 (0x1C0), 829C1BE8 (0x1D0); shapes agree
+D3DDevice_SetVertexShader             829C1BE8  as above
+D3DDevice_CreatePixelShader           829C2168  calls the allocator pair 829BADD8 / 829BAE70 and memcpy as TFU's 822E56A8; called by game code; before XGRegisterVertexShader 829C2258 and CreateVertexShader 829C2350 (which calls 829C2258)
+D3D_SynchronizeToPresentationInterval 829C6668  calls SetPredication 829C9610 and KickOff 829C3A20 (TFU 822E8E98 calls the same two); called by both Swap helpers 829C6830 / 829C68B0 and the stub 829C6A90 (li r4,0; b)
+D3D_XenonGpu_Initialize               829D6BE0  called by the device init 829CE540 and by 829CE758 (TFU 822EDAB8: by the device init 822E1950 and by 822E1B58, 0x50 as 829CE758)
+D3DDevice_Present                     -         not a function here (as in mua-nx's MUA1): the game's present 8226E328 calls Resolve 829CBBB8 and Swap 829C6A98 itself
+D3DDevice_DrawVertices                829CCC88  0x3F0 long (TFU's 0x3E8), before DrawIndexedVertices; both called by the game's draw 8226E9D8
+D3DDevice_DrawIndexedVertices         829CD078  0x450 long (TFU's 0x458)
+D3DDevice_DrawIndexedTessellatedVertices -      not linked: after DrawIndexedVertices comes a 0x10 stub with no callers
+D3DDevice_AddRef                      -         not found: TFU's sits in a cluster of four (822D8338-822D83A8) before CBlocker_Check that MUA2 lacks there
+D3DDevice_SetGammaRamp                829BE978  InitializePresentationParameters 829CE038 calls 829BE978 and 829BEA60 (both 0xD0), as TFU's InitPP calls 822D75B0 and 822D7690 (both 0xC8); argument form checked with the arguments census
+D3DDevice_SetPWLGamma                 829BEA60  as above
+D3DDevice_SetVertexShaderConstantI    829C1950  tools/mua2_d3d_sweep.py: called by the game (82273878); writes data bytes repacked to device (start + 2536) * 4 = 0x27A0 + 4 * start, the word the hook body writes (SetShaderConstantsI base 0x27A0); args r3-r6 as the hook's
+D3DDevice_SetPixelShaderConstantI     829C19A0  as above at (start + 2552) * 4 = 0x27E0 + 4 * start (the hook's PS base 0x27E0)
